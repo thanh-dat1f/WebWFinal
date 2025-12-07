@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - WarriorPlus Affiliate</title>
+
+    <!-- <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css"> -->
+    <link rel="stylesheet" href="/css/admin-dashboard.css?v=20251206007">
+
+
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/admin/dashboard.html" class="sidebar-brand text-gradient">
+                ⚡ Admin
+            </a>
+            
+            <!-- Language Selector -->
+            <div style="padding: var(--space-4); border-bottom: 1px solid var(--glass-border);">
+                <select id="language-selector" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                </select>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard.html" class="active" data-i18n="admin_dashboard">📊 Dashboard</a></li>
+                <li><a href="/admin/products.html" data-i18n="admin_products">📦 Products</a></li>
+                <li><a href="/admin/blog.html" data-i18n="admin_blog">📝 Blog Posts</a></li>
+                <li><a href="/admin/subscribers.html" data-i18n="admin_subscribers">👥 Subscribers</a></li>
+                <li><a href="/swagger" target="_blank">🔧 API Docs</a></li>
+                <li
+                    style="border-top: 1px solid var(--glass-border); margin-top: var(--space-4); padding-top: var(--space-4);">
+                    <a href="/index.html">🌐 View Website</a>
+                </li>
+                <li><a href="#" id="logout-btn" data-i18n="admin_logout">🚺 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="animate-fadeIn" data-i18n="admin_dashboard">Dashboard</h1>
+                    <p style="color: var(--text-muted);" data-i18n="admin_welcome">Welcome back, Admin!</p>
+                </div>
+                <div style="color: var(--text-muted); font-size: var(--text-sm);" id="current-date">
+                    <!-- Current date will be shown here -->
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stats will be loaded here -->
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="analytics-section">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-6); color: var(--text-primary);">📊
+                    <span data-i18n="admin_analytics">Analytics</span> <span data-i18n="admin_overview">Overview</span></h2>
+
+                <div class="charts-grid">
+                    <!-- Click Trends Chart -->
+                    <div class="chart-container chart-large">
+                        <h3 class="chart-title">📈 <span data-i18n="admin_click_trends">Click Trends</span> <span class="text-muted">(Last 30 Days)</span></h3>
+                        <div id="clicks-chart" class="chart-content">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Traffic Sources -->
+                    <div class="chart-container chart-small">
+                        <h3 class="chart-title">🌐 <span data-i18n="admin_traffic_sources">Traffic Sources</span></h3>
+                        <div id="traffic-sources" class="chart-content">
+                            <!-- Traffic sources will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Section -->
+            <div class="performance-section">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-6); color: var(--text-primary);">🏆
+                    <span data-i18n="admin_top_products">Top Performing Products</span></h2>
+
+                <div class="chart-container">
+                    <div id="top-products" class="table-container">
+                        <!-- Top products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="actions-section">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-6); color: var(--text-primary);">⚡
+                    <span data-i18n="admin_quick_actions">Quick Actions</span></h2>
+
+                <div class="actions-grid">
+                    <a href="/admin/products.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <span class="action-text" data-i18n="admin_add_product">Add Product</span>
+                    </a>
+                    <a href="/admin/blog.html" class="action-card">
+                        <span class="action-icon">✍️</span>
+                        <span class="action-text" data-i18n="admin_add_post">Write Post</span>
+                    </a>
+                    <a href="/admin/subscribers.html" class="action-card">
+                        <span class="action-icon">📊</span>
+                        <span class="action-text" data-i18n="admin_subscribers">View Subscribers</span>
+                    </a>
+                    <a href="/swagger" target="_blank" class="action-card">
+                        <span class="action-icon">🔧</span>
+                        <span class="action-text">API Docs</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js?v=20251206002"></script>
+    <script src="/js/utils.js?v=20251206002"></script>
+    <script src="/js/pages/admin-dashboard.js?v=20251206002"></script>
+</body>
+
+</html>

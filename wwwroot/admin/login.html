@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - WarriorPlus Affiliate</title>
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-6);
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-12);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-10);
+        }
+
+        .login-logo {
+            font-size: var(--text-5xl);
+            margin-bottom: var(--space-4);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Selector -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 9999;">
+        <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px; backdrop-filter: blur(16px);">
+            <option value="en">🇺🇸 English</option>
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box animate-scaleIn">
+            <div class="login-header">
+                <div class="login-logo">🔐</div>
+                <h1 class="text-gradient" style="margin-bottom: var(--space-2);" data-i18n="admin_login_title">Admin Login</h1>
+                <p style="color: var(--text-muted);" data-i18n="admin_login_subtitle">Access your admin dashboard</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin_email">Email</label>
+                    <input type="text" id="username" class="form-input" data-i18n-placeholder="admin_email" placeholder="Enter your email"
+                        required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin_password">Password</label>
+                    <input type="password" id="password" class="form-input" data-i18n-placeholder="admin_password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                    <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer;">
+                        <input type="checkbox" id="remember-me">
+                        <span style="color: var(--text-secondary); font-size: var(--text-sm);" data-i18n="admin_remember_me">Remember me</span>
+                    </label>
+                    <a href="#" style="color: var(--primary); font-size: var(--text-sm);" data-i18n="admin_forgot_password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-4);">
+                    <span data-i18n="admin_login_button">Login</span>
+                </button>
+            </form>
+
+            <div
+                style="margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--glass-border); text-align: center;">
+                <p style="color: var(--text-muted); font-size: var(--text-sm);">
+                    <a href="/index.html" style="color: var(--primary);">← Back to Website</a>
+                </p>
+            </div>
+
+            <!-- Demo Credentials -->
+            <div class="glass"
+                style="margin-top: var(--space-6); padding: var(--space-4); border-radius: var(--radius-lg);">
+                <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: var(--space-2);">
+                    <strong>Demo Credentials:</strong>
+                </p>
+                <p style="font-size: var(--text-sm); color: var(--text-secondary); margin: 0;">
+                    Username: <code>admin</code><br>
+                    Password: <code>Admin@123</code>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+
+            try {
+                const response = await api.login(username, password);
+
+                if (response.success) {
+                    utils.showToast('Login successful! Redirecting...', 'success');
+
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = '/admin/dashboard.html';
+                    }, 1000);
+                } else {
+                    utils.showToast(response.error?.message || 'Login failed', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign In';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                utils.showToast('Login failed. Please check your credentials.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+            }
+        });
+    </script>
+</body>
+
+</html>

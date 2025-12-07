@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - WarriorPlus Affiliate</title>
+    <meta name="description" content="Read full article">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: var(--text-lg);
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .article-content h2,
+        .article-content h3 {
+            color: var(--text-primary);
+            margin-top: var(--space-12);
+            margin-bottom: var(--space-4);
+        }
+
+        .article-content p {
+            margin-bottom: var(--space-6);
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin-bottom: var(--space-6);
+            padding-left: var(--space-8);
+        }
+
+        .article-content li {
+            margin-bottom: var(--space-3);
+        }
+
+        .article-content img {
+            width: 100%;
+            border-radius: var(--radius-xl);
+            margin: var(--space-8) 0;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: var(--space-6);
+            margin: var(--space-8) 0;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .article-content code {
+            background: var(--bg-secondary);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+        }
+
+        .article-content pre {
+            background: var(--bg-secondary);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            margin: var(--space-6) 0;
+        }
+
+        .article-content pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .author-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin: var(--space-12) 0;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-4);
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .share-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="/index.html" class="navbar-brand">⚡ AffiliateHub</a>
+            <ul class="navbar-menu">
+                <li><a href="/index.html" class="navbar-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="/products.html" class="navbar-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="/blog.html" class="navbar-link active" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/admin/login.html" class="navbar-link">Admin</a></li>
+                <li>
+                    <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Article -->
+    <article style="padding-top: 120px; padding-bottom: var(--space-24);">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div style="margin-bottom: var(--space-6); color: var(--text-muted);">
+                <a href="/index.html" style="color: var(--text-muted);" data-i18n="nav_home">Home</a> /
+                <a href="/blog.html" style="color: var(--text-muted);" data-i18n="nav_blog">Blog</a> /
+                <span id="post-breadcrumb">Loading...</span>
+            </div>
+
+            <!-- Article Header -->
+            <div style="max-width: 800px; margin: 0 auto var(--space-12) auto; text-align: center;">
+                <div id="post-category" style="margin-bottom: var(--space-4);">
+                    <!-- Category badge will be here -->
+                </div>
+
+                <h1 id="post-title" class="animate-fadeIn" style="margin-bottom: var(--space-6);">
+                    Loading Article...
+                </h1>
+
+                <div id="post-meta" class="animate-fadeIn stagger-1"
+                    style="display: flex; justify-content: center; gap: var(--space-6); flex-wrap: wrap; color: var(--text-muted);">
+                    <!-- Meta info will be here -->
+                </div>
+            </div>
+
+            <!-- Featured Image -->
+            <div id="featured-image-container" class="animate-fadeIn stagger-2"
+                style="max-width: 1000px; margin: 0 auto var(--space-12) auto; display: none;">
+                <img id="featured-image" src="" alt="" style="width: 100%; border-radius: var(--radius-2xl);">
+            </div>
+
+            <!-- Article Content -->
+            <div id="article-content" class="article-content animate-fadeIn stagger-3">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Author Box -->
+            <div id="author-box" class="author-box animate-fadeInUp">
+                <!-- Author info will be here -->
+            </div>
+
+            <!-- Share Buttons -->
+            <div class="animate-fadeInUp stagger-1" style="max-width: 800px; margin: var(--space-12) auto;">
+                <h3 style="margin-bottom: var(--space-4);" data-i18n="blog_detail_share_article">Share this article</h3>
+                <div class="share-buttons" id="share-buttons">
+                    <!-- Share buttons will be generated here -->
+                </div>
+            </div>
+
+            <!-- Related Posts -->
+            <div id="related-posts" style="margin-top: var(--space-16);">
+                <h2 style="text-align: center; margin-bottom: var(--space-8);" data-i18n="blog_detail_related_articles">Related Articles</h2>
+                <div id="related-posts-grid" class="grid grid-cols-3">
+                    <!-- Related posts will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-primary); padding: var(--space-12) 0; border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="color: var(--text-muted);">© 2024 AffiliateHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/blog-detail.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - WarriorPlus Affiliate</title>
+    <meta name="description" content="Latest articles, tips, and insights for growing your online business">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="/index.html" class="navbar-brand">⚡ AffiliateHub</a>
+            <ul class="navbar-menu">
+                <li><a href="/index.html" class="navbar-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="/products.html" class="navbar-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="/blog.html" class="navbar-link active" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/admin/login.html" class="navbar-link">Admin</a></li>
+                <li>
+                    <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section style="padding-top: 120px; padding-bottom: var(--space-12); text-align: center;">
+        <div class="container">
+            <h1 class="animate-fadeIn">📝 <span data-i18n="blog_page_title">Blog & Articles</span></h1>
+            <p style="color: var(--text-secondary); font-size: var(--text-lg); max-width: 600px; margin: 0 auto;" data-i18n="blog_page_subtitle">
+                Tips, guides, and insights to grow your online business
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section style="padding-bottom: var(--space-24);">
+        <div class="container">
+            <!-- Categories Filter -->
+            <div class="animate-fadeIn"
+                style="display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; margin-bottom: var(--space-12);">
+                <button class="btn btn-primary category-filter active" data-category="" data-i18n="blog_filter_all">
+                    All Articles
+                </button>
+                <div id="category-buttons">
+                    <!-- Category buttons will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="animate-fadeIn stagger-1" style="max-width: 600px; margin: 0 auto var(--space-12) auto;">
+                <input type="text" id="search-input" class="form-input" data-i18n-placeholder="blog_search_placeholder" placeholder="🔍 Search articles..."
+                    style="text-align: center; font-size: var(--text-lg);">
+            </div>
+
+            <!-- Results Count -->
+            <div id="results-count"
+                style="text-align: center; color: var(--text-muted); margin-bottom: var(--space-8);">
+                <!-- Count will be displayed here -->
+            </div>
+
+            <!-- Blog Grid -->
+            <div id="blog-grid" class="grid grid-cols-3">
+                <!-- Blog posts will be loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination-container" style="margin-top: var(--space-12);">
+                <!-- Pagination will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-primary); padding: var(--space-12) 0; border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="color: var(--text-muted);">© 2024 AffiliateHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/blog.js"></script>
+</body>
+
+</html>

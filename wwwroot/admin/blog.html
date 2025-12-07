@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Blog Posts - Admin</title>
+
+    <link rel="stylesheet" href="/css/admin-dashboard.css?v=20251206007">
+
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/admin/dashboard.html" class="sidebar-brand text-gradient">⚡ Admin</a>
+            
+            <!-- Language Selector -->
+            <div style="padding: var(--space-4); border-bottom: 1px solid var(--glass-border);">
+                <select id="language-selector" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                </select>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard.html" data-i18n="admin_dashboard">📊 Dashboard</a></li>
+                <li><a href="/admin/products.html" data-i18n="admin_products">📦 Products</a></li>
+                <li><a href="/admin/blog.html" class="active" data-i18n="admin_blog">📝 Blog Posts</a></li>
+                <li><a href="/admin/subscribers.html" data-i18n="admin_subscribers">👥 Subscribers</a></li>
+                <li><a href="/swagger" target="_blank">🔧 API Docs</a></li>
+                <li
+                    style="border-top: 1px solid var(--glass-border); margin-top: var(--space-4); padding-top: var(--space-4);">
+                    <a href="/index.html">🌐 View Website</a>
+                </li>
+                <li><a href="#" id="logout-btn" data-i18n="admin_logout">🚺 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8);">
+                <div>
+                    <h1 class="animate-fadeIn" data-i18n="admin_blog_title">Blog Management</h1>
+                    <p style="color: var(--text-muted);" data-i18n="admin_blog_subtitle">Manage all your blog posts</p>
+                </div>
+                <button class="btn btn-primary" id="add-post-btn">➕ <span data-i18n="admin_add_new_post">Add New Post</span></button>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass"
+                style="padding: var(--space-4); border-radius: var(--radius-xl); margin-bottom: var(--space-6); display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                <input type="text" id="search-input" class="form-input" data-i18n-placeholder="admin_search_posts" placeholder="🔍 Search posts..."
+                    style="flex: 1; min-width: 200px;">
+                <select id="published-filter" class="form-select">
+                    <option value="" data-i18n="products_filter_all">All Posts</option>
+                    <option value="true" data-i18n="admin_published">Published</option>
+                    <option value="false" data-i18n="admin_draft">Drafts</option>
+                </select>
+                <select id="category-filter" class="form-select">
+                    <option value="" data-i18n="blog_filter_all">All Categories</option>
+                </select>
+            </div>
+
+            <!-- Blog Table -->
+            <div class="blog-table">
+                <table id="blog-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="admin_post_title">Title</th>
+                            <th data-i18n="admin_post_category">Category</th>
+                            <th data-i18n="admin_post_author">Author</th>
+                            <th data-i18n="admin_product_status">Status</th>
+                            <th data-i18n="admin_post_published">Published</th>
+                            <th data-i18n="admin_product_actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="blog-tbody">
+                        <!-- Blog posts will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" style="margin-top: var(--space-6); text-align: center;">
+                <!-- Pagination will be inserted here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/admin-blog.js"></script>
+</body>
+
+</html>

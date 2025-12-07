@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subscribers - Admin</title>
+
+    <link rel="stylesheet" href="/css/admin-dashboard.css?v=20251206007">
+
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/admin/dashboard.html" class="sidebar-brand text-gradient">⚡ Admin</a>
+            
+            <!-- Language Selector -->
+            <div style="padding: var(--space-4); border-bottom: 1px solid var(--glass-border);">
+                <select id="language-selector" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                </select>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard.html" data-i18n="admin_dashboard">📊 Dashboard</a></li>
+                <li><a href="/admin/products.html" data-i18n="admin_products">📦 Products</a></li>
+                <li><a href="/admin/blog.html" data-i18n="admin_blog">📝 Blog Posts</a></li>
+                <li><a href="/admin/subscribers.html" class="active" data-i18n="admin_subscribers">👥 Subscribers</a></li>
+                <li><a href="/swagger" target="_blank">🔧 API Docs</a></li>
+                <li
+                    style="border-top: 1px solid var(--glass-border); margin-top: var(--space-4); padding-top: var(--space-4);">
+                    <a href="/index.html">🌐 View Website</a>
+                </li>
+                <li><a href="#" id="logout-btn" data-i18n="admin_logout">🚺 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="animate-fadeIn">👥 <span data-i18n="admin_subscribers_title">Subscribers Management</span></h1>
+                    <p style="color: var(--text-muted);" data-i18n="admin_subscribers_subtitle">Manage your email subscribers list</p>
+                </div>
+                <button class="btn btn-primary" id="export-btn">
+                    📥 <span data-i18n="admin_export_csv">Export CSV</span>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="search" id="search-subscribers" data-i18n-placeholder="admin_search_subscribers" placeholder="Search subscribers...">
+                </div>
+                <select id="filter-status">
+                    <option value="" data-i18n="admin_all_status">All Status</option>
+                    <option value="Active" data-i18n="admin_active">Active</option>
+                    <option value="Pending" data-i18n="admin_pending">Pending</option>
+                    <option value="Unsubscribed" data-i18n="admin_unsubscribed">Unsubscribed</option>
+                </select>
+                <select id="filter-source">
+                    <option value="" data-i18n="products_filter_all">All Sources</option>
+                    <option value="homepage-hero">Homepage</option>
+                    <option value="blog-post">Blog Post</option>
+                    <option value="product-page">Product Page</option>
+                    <option value="category-page">Category Page</option>
+                </select>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid animate-fadeInUp">
+                <div class="stat-card stagger-1">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <span style="font-size: var(--text-3xl);">👥</span>
+                        <span class="badge badge-primary" style="font-size: var(--text-xs);" data-i18n="admin_total">Total</span>
+                    </div>
+                    <div class="stat-value" style="color: var(--primary);" id="stat-total">0</div>
+                    <div class="stat-label" data-i18n="admin_total_subscribers">Total Subscribers</div>
+                    <div class="stat-trend" style="color: var(--text-muted);">All time</div>
+                </div>
+
+                <div class="stat-card stagger-2">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <span style="font-size: var(--text-3xl);">✅</span>
+                        <span class="badge badge-success" style="font-size: var(--text-xs);" data-i18n="admin_active">Active</span>
+                    </div>
+                    <div class="stat-value" style="color: var(--success);" id="stat-active">0</div>
+                    <div class="stat-label" data-i18n="admin_active_subscribers">Active</div>
+                    <div class="stat-trend" style="color: var(--text-muted);">Confirmed emails</div>
+                </div>
+
+                <div class="stat-card stagger-3">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <span style="font-size: var(--text-3xl);">⏳</span>
+                        <span class="badge badge-warning" style="font-size: var(--text-xs);" data-i18n="admin_pending">Pending</span>
+                    </div>
+                    <div class="stat-value" style="color: var(--warning);" id="stat-pending">0</div>
+                    <div class="stat-label" data-i18n="admin_pending_subscribers">Pending</div>
+                    <div class="stat-trend" style="color: var(--text-muted);">Awaiting confirmation</div>
+                </div>
+
+                <div class="stat-card stagger-4">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <span style="font-size: var(--text-3xl);">📅</span>
+                        <span class="badge badge-secondary" style="font-size: var(--text-xs);">This Month</span>
+                    </div>
+                    <div class="stat-value" style="color: var(--accent);" id="stat-new">0</div>
+                    <div class="stat-label" data-i18n="admin_new_this_month">New This Month</div>
+                    <div class="stat-trend" style="color: var(--text-muted);">Last 30 days</div>
+                </div>
+            </div>
+
+            <!-- Subscribers Table -->
+            <div class="subscribers-table animate-fadeInUp">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+                    <h2 style="font-size: var(--text-xl); font-weight: 700; color: var(--text-primary); margin: 0;">
+                        📋 Subscribers List
+                    </h2>
+                    <span id="total-count" style="color: var(--text-muted); font-size: var(--text-sm);">
+                        Loading...
+                    </span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                                <th>Subscribed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribers-tbody">
+                            <!-- Subscribers will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6);">
+                    <div style="color: var(--text-muted); font-size: var(--text-sm);" id="pagination-info">
+                        Showing 0-0 of 0
+                    </div>
+                    <div style="display: flex; gap: var(--space-2);" id="pagination-controls">
+                        <!-- Pagination buttons will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js?v=20251206007"></script>
+    <script src="/js/utils.js?v=20251206007"></script>
+    <script src="/js/pages/admin-subscribers.js?v=20251206007"></script>
+</body>
+
+</html>

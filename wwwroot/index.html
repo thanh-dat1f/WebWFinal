@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WarriorPlus Affiliate - Best Digital Products & Tools</title>
+  <meta name="description" content="Discover the best digital products, AI tools, and online courses. Exclusive bonuses and honest reviews.">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="/index.html" class="navbar-brand">⚡ AffiliateHub</a>
+      <ul class="navbar-menu">
+        <li><a href="/index.html" class="navbar-link active" data-i18n="nav_home">Home</a></li>
+        <li><a href="/products.html" class="navbar-link" data-i18n="nav_products">Products</a></li>
+        <li><a href="/blog.html" class="navbar-link" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="/admin/login.html" class="navbar-link">Admin</a></li>
+        <li>
+          <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+            <option value="en">🇺🇸 English</option>
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+          </select>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section style="min-height: 100vh; display: flex; align-items: center; padding-top: 100px;">
+    <div class="container">
+      <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+        <h1 class="animate-fadeIn" style="font-size: var(--text-6xl); margin-bottom: var(--space-6); line-height: 1.1;">
+          <span data-i18n="hero_title">Discover the Best</span> <span class="text-gradient" data-i18n="hero_title_highlight">WarriorPlus Products</span>
+        </h1>
+        <p class="animate-fadeIn stagger-1" style="font-size: var(--text-xl); color: var(--text-secondary); margin-bottom: var(--space-8); max-width: 700px; margin-left: auto; margin-right: auto;" data-i18n="hero_subtitle">
+          Exclusive deals, bonuses, and reviews on top digital products
+        </p>
+        <div class="animate-fadeIn stagger-2" style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+          <a href="/products.html" class="btn btn-primary btn-lg">
+            🚀 <span data-i18n="hero_cta_primary">Browse Products</span>
+          </a>
+          <a href="#featured" class="btn btn-outline btn-lg">
+            ⭐ <span data-i18n="hero_cta_secondary">Learn More</span>
+          </a>
+        </div>
+        
+        <!-- Stats -->
+        <div class="animate-fadeInUp stagger-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-6); margin-top: var(--space-16);">
+          <div class="glass" style="padding: var(--space-6); border-radius: var(--radius-xl); text-align: center;">
+            <div style="font-size: var(--text-4xl); font-weight: 700; color: var(--primary);">500+</div>
+            <div style="color: var(--text-muted); margin-top: var(--space-2);">Products Reviewed</div>
+          </div>
+          <div class="glass" style="padding: var(--space-6); border-radius: var(--radius-xl); text-align: center;">
+            <div style="font-size: var(--text-4xl); font-weight: 700; color: var(--accent);">$2M+</div>
+            <div style="color: var(--text-muted); margin-top: var(--space-2);">Value in Bonuses</div>
+          </div>
+          <div class="glass" style="padding: var(--space-6); border-radius: var(--radius-xl); text-align: center;">
+            <div style="font-size: var(--text-4xl); font-weight: 700; color: var(--success);">50K+</div>
+            <div style="color: var(--text-muted); margin-top: var(--space-2);">Happy Customers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="featured" style="padding: var(--space-24) 0; background: var(--bg-secondary);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-12);">
+        <h2 class="animate-fadeIn">⭐ <span data-i18n="products_title">Featured Products</span></h2>
+        <p style="color: var(--text-secondary); font-size: var(--text-lg);" data-i18n="products_subtitle">
+          Hand-picked products to help you succeed online
+        </p>
+      </div>
+      
+      <div id="featured-products" class="grid grid-cols-3">
+        <!-- Products will be loaded here -->
+      </div>
+      
+      <div style="text-align: center; margin-top: var(--space-12);">
+        <a href="/products.html" class="btn btn-primary btn-lg">
+          <span data-i18n="product_view_details">View Details</span> →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Products -->
+  <section style="padding: var(--space-24) 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-12);">
+        <h2 class="animate-fadeIn">🔥 Trending Now</h2>
+        <p style="color: var(--text-secondary); font-size: var(--text-lg);">
+          Most popular products this month
+        </p>
+      </div>
+      
+      <div id="trending-products" class="grid grid-cols-4">
+        <!-- Trending products will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section style="padding: var(--space-24) 0; background: var(--bg-secondary);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-12);">
+        <h2 class="animate-fadeIn">📝 Latest Articles</h2>
+        <p style="color: var(--text-secondary); font-size: var(--text-lg);">
+          Tips, reviews, and insights to grow your online business
+        </p>
+      </div>
+      
+      <div id="latest-blog" class="grid grid-cols-3">
+        <!-- Blog posts will be loaded here -->
+      </div>
+      
+      <div style="text-align: center; margin-top: var(--space-12);">
+        <a href="/blog.html" class="btn btn-primary btn-lg">
+          View All Articles →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section style="padding: var(--space-24) 0;">
+    <div class="container">
+      <div class="glass animate-scaleIn" style="padding: var(--space-12); border-radius: var(--radius-2xl); text-align: center; max-width: 700px; margin: 0 auto;">
+        <h2 style="margin-bottom: var(--space-4);">
+          💌 <span data-i18n="newsletter_title">Stay Updated</span>
+        </h2>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-8);" data-i18n="newsletter_subtitle">
+          Get the latest deals and bonuses delivered to your inbox
+        </p>
+        
+        <form id="newsletter-form" style="display: flex; gap: var(--space-3); max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+          <input 
+            type="email" 
+            id="newsletter-email" 
+            class="form-input" 
+            data-i18n-placeholder="newsletter_placeholder"
+            placeholder="Enter your email" 
+            required
+            style="flex: 1; min-width: 250px;"
+          >
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span data-i18n="newsletter_button">Subscribe Now</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: var(--bg-primary); padding: var(--space-12) 0; border-top: 1px solid var(--glass-border);">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-8);">
+        <div>
+          <h4 class="text-gradient" style="margin-bottom: var(--space-4);">⚡ AffiliateHub</h4>
+          <p style="color: var(--text-muted); font-size: var(--text-sm);">
+            Your trusted source for premium digital products and honest reviews
+          </p>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--space-4); font-size: var(--text-lg);">Quick Links</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: var(--space-2);"><a href="/products.html" style="color: var(--text-secondary);">Products</a></li>
+            <li style="margin-bottom: var(--space-2);"><a href="/blog.html" style="color: var(--text-secondary);">Blog</a></li>
+            <li style="margin-bottom: var(--space-2);"><a href="/admin/login.html" style="color: var(--text-secondary);">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: var(--space-4); font-size: var(--text-lg);">Categories</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: var(--space-2);"><a href="/products.html?niche=AiTools" style="color: var(--text-secondary);">AI Tools</a></li>
+            <li style="margin-bottom: var(--space-2);"><a href="/products.html?niche=EmailMarketing" style="color: var(--text-secondary);">Email Marketing</a></li>
+            <li style="margin-bottom: var(--space-2);"><a href="/products.html?niche=SEO" style="color: var(--text-secondary);">SEO</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div style="text-align: center; padding-top: var(--space-8); border-top: 1px solid var(--glass-border);">
+        <p style="color: var(--text-muted); font-size: var(--text-sm);">
+          © 2024 AffiliateHub. All rights reserved. Made with ❤️
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api-client.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/pages/home.js"></script>
+</body>
+</html>

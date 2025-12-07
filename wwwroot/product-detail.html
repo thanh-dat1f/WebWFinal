@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - WarriorPlus Affiliate</title>
+    <meta name="description" content="View detailed product information, bonuses, and reviews">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+
+    <style>
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+        }
+
+        .product-main-image {
+            width: 100%;
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-4);
+        }
+
+        .product-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-2);
+        }
+
+        .product-thumbnail {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .product-thumbnail:hover,
+        .product-thumbnail.active {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+
+        .bonus-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            transition: all var(--transition-base);
+        }
+
+        .bonus-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .bonus-value {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: var(--space-2);
+        }
+
+        .cta-section {
+            position: sticky;
+            bottom: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--glass-border);
+            padding: var(--space-6);
+            margin-top: var(--space-8);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-6);
+            flex-wrap: wrap;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-3);
+        }
+
+        .current-price {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .regular-price {
+            font-size: var(--text-xl);
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .review-item {
+            background: var(--bg-secondary);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+        }
+
+        .rating-stars {
+            color: var(--warning);
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-2);
+        }
+
+        @media (max-width: 768px) {
+            .product-gallery {
+                position: static;
+            }
+
+            .cta-section {
+                position: fixed;
+                left: 0;
+                right: 0;
+                z-index: 100;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="/index.html" class="navbar-brand">⚡ AffiliateHub</a>
+            <ul class="navbar-menu">
+                <li><a href="/index.html" class="navbar-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="/products.html" class="navbar-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="/blog.html" class="navbar-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/admin/login.html" class="navbar-link">Admin</a></li>
+                <li>
+                    <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <section style="padding-top: 120px; padding-bottom: var(--space-24);">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div style="margin-bottom: var(--space-6); color: var(--text-muted);">
+                <a href="/index.html" style="color: var(--text-muted);" data-i18n="nav_home">Home</a> /
+                <a href="/products.html" style="color: var(--text-muted);" data-i18n="nav_products">Products</a> /
+                <span id="product-breadcrumb">Loading...</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--space-12);">
+                <!-- Left: Image Gallery -->
+                <div class="product-gallery">
+                    <div class="glass" style="padding: var(--space-6); border-radius: var(--radius-xl);">
+                        <img id="main-image" src="/images/placeholder.jpg" alt="Product" class="product-main-image">
+                        <div id="thumbnails" class="product-thumbnails">
+                            <!-- Thumbnails will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Product Info -->
+                <div>
+                    <!-- Title & Vendor -->
+                    <div class="animate-fadeIn">
+                        <div id="badges" style="margin-bottom: var(--space-3);">
+                            <!-- Badges will be inserted here -->
+                        </div>
+                        <h1 id="product-name" style="margin-bottom: var(--space-2);">Loading Product...</h1>
+                        <p id="product-vendor"
+                            style="color: var(--text-muted); font-size: var(--text-lg); margin-bottom: var(--space-6);">
+                            by <span></span>
+                        </p>
+                    </div>
+
+                    <!-- Rating -->
+                    <div id="rating-section" class="animate-fadeIn stagger-1"
+                        style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8);">
+                        <!-- Rating stars will be loaded here -->
+                    </div>
+
+                    <!-- Short Description -->
+                    <div id="short-description" class="animate-fadeIn stagger-2"
+                        style="font-size: var(--text-lg); color: var(--text-secondary); margin-bottom: var(--space-8); line-height: 1.8;">
+                    </div>
+
+                    <!-- Features -->
+                    <div id="features-section" class="animate-fadeIn stagger-3 glass"
+                        style="padding: var(--space-6); border-radius: var(--radius-xl); margin-bottom: var(--space-8);">
+                        <h3 style="margin-bottom: var(--space-4);">✨ <span data-i18n="product_detail_key_features">Key Features</span></h3>
+                        <ul id="features-list" style="list-style: none;">
+                            <!-- Features will be loaded here -->
+                        </ul>
+                    </div>
+
+                    <!-- Full Description -->
+                    <div id="long-description" class="animate-fadeIn stagger-4" style="margin-bottom: var(--space-8);">
+                        <h2 style="margin-bottom: var(--space-4);" data-i18n="product_detail_description">About This Product</h2>
+                        <div id="description-content" style="color: var(--text-secondary); line-height: 1.8;">
+                            <!-- Long description will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Video (if available) -->
+                    <div id="video-section" style="margin-bottom: var(--space-8); display: none;">
+                        <h2 style="margin-bottom: var(--space-4);">🎥 <span data-i18n="product_detail_overview">Product Overview</span></h2>
+                        <div
+                            style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-xl);">
+                            <iframe id="product-video"
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+                                allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Bonuses Section -->
+                    <div id="bonuses-section" style="margin-bottom: var(--space-8);">
+                        <h2 style="margin-bottom: var(--space-2);">🎁 <span data-i18n="product_detail_exclusive_bonuses">Exclusive Bonuses</span></h2>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-6);">
+                            Get these valuable bonuses when you purchase through my link
+                        </p>
+                        <div id="bonuses-grid" class="bonus-grid">
+                            <!-- Bonuses will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div id="reviews-section" style="margin-bottom: var(--space-8);">
+                        <h2 style="margin-bottom: var(--space-6);">⭐ <span data-i18n="product_detail_customer_reviews">Customer Reviews</span></h2>
+                        <div id="reviews-list">
+                            <!-- Reviews will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky CTA Section -->
+    <div class="cta-section animate-slideInUp">
+        <div style="flex: 1;">
+            <div class="price-box">
+                <span class="current-price" id="cta-price">$27</span>
+                <span class="regular-price" id="cta-regular-price"></span>
+            </div>
+            <p style="color: var(--text-muted); margin-top: var(--space-2);">
+                <span id="guarantee-text"></span>
+            </p>
+        </div>
+        <button id="cta-button" class="btn btn-primary btn-lg animate-glow"
+            style="font-size: var(--text-xl); padding: var(--space-5) var(--space-12);">
+            🚀 <span data-i18n="product_detail_buy_now">Get Access Now</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-primary); padding: var(--space-12) 0; border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="color: var(--text-muted);">© 2024 AffiliateHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/product-detail.js"></script>
+</body>
+
+</html>

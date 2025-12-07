@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - WarriorPlus Affiliate</title>
+    <meta name="description"
+        content="Browse our complete collection of digital products, AI tools, and online courses with exclusive bonuses.">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="/index.html" class="navbar-brand">⚡ AffiliateHub</a>
+            <ul class="navbar-menu">
+                <li><a href="/index.html" class="navbar-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="/products.html" class="navbar-link active" data-i18n="nav_products">Products</a></li>
+                <li><a href="/blog.html" class="navbar-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="/admin/login.html" class="navbar-link">Admin</a></li>
+                <li>
+                    <select id="language-selector" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section style="padding-top: 120px; padding-bottom: var(--space-12); text-align: center;">
+        <div class="container">
+            <h1 class="animate-fadeIn">🚀 <span data-i18n="products_page_title">All Products</span></h1>
+            <p style="color: var(--text-secondary); font-size: var(--text-lg); max-width: 600px; margin: 0 auto;" data-i18n="products_page_subtitle">
+                Browse our complete collection of digital products
+            </p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section style="padding-bottom: var(--space-24);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 280px 1fr; gap: var(--space-8);">
+
+                <!-- Sidebar Filters -->
+                <aside class="glass"
+                    style="padding: var(--space-6); border-radius: var(--radius-xl); height: fit-content; position: sticky; top: 100px;">
+                    <h3 style="margin-bottom: var(--space-6);" data-i18n="products_filter_category">Filters</h3>
+
+                    <!-- Search -->
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="products_search_placeholder">Search</label>
+                        <input type="text" id="search-input" class="form-input" data-i18n-placeholder="products_search_placeholder" placeholder="Search products...">
+                    </div>
+
+                    <!-- Niche Filter -->
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="products_filter_niche">Category</label>
+                        <select id="niche-filter" class="form-select">
+                            <option value="" data-i18n="products_filter_all">All Categories</option>
+                            <option value="AiTools" data-i18n="niche_ai_tools">AI Tools</option>
+                            <option value="EmailMarketing" data-i18n="niche_email_marketing">Email Marketing</option>
+                            <option value="SEO" data-i18n="niche_seo">SEO</option>
+                            <option value="SocialMedia" data-i18n="niche_social_media">Social Media</option>
+                            <option value="VideoMarketing" data-i18n="niche_video_marketing">Video Marketing</option>
+                            <option value="GraphicsDesign" data-i18n="niche_graphics_design">Graphics & Design</option>
+                            <option value="Ecommerce" data-i18n="niche_ecommerce">E-commerce</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="products_filter_price">Price Range</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                            <input type="number" id="min-price" class="form-input" placeholder="Min">
+                            <input type="number" id="max-price" class="form-input" placeholder="Max">
+                        </div>
+                    </div>
+
+                    <!-- Min Rating -->
+                    <div class="form-group">
+                        <label class="form-label">Minimum Rating</label>
+                        <select id="min-rating" class="form-select">
+                            <option value="">Any Rating</option>
+                            <option value="4.5">4.5+ ⭐</option>
+                            <option value="4.0">4.0+ ⭐</option>
+                            <option value="3.5">3.5+ ⭐</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div class="form-group">
+                        <label class="form-label">Sort By</label>
+                        <select id="sort-by" class="form-select">
+                            <option value="launchDate" data-i18n="products_sort_latest">Latest</option>
+                            <option value="rating" data-i18n="products_sort_rating">Highest Rated</option>
+                            <option value="price" data-i18n="products_sort_price_low">Price: Low to High</option>
+                            <option value="epc">Best EPC</option>
+                        </select>
+                    </div>
+
+                    <button id="reset-filters" class="btn btn-ghost" style="width: 100%;">
+                        Reset Filters
+                    </button>
+                </aside>
+
+                <!-- Products Grid -->
+                <div>
+                    <div style="margin-bottom: var(--space-6);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div id="results-count" style="color: var(--text-secondary);"></div>
+                        </div>
+                    </div>
+
+                    <div id="products-grid" class="grid grid-cols-3">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <div id="pagination-container" style="margin-top: var(--space-12);">
+                        <!-- Pagination will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-primary); padding: var(--space-12) 0; border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="color: var(--text-muted);">© 2024 AffiliateHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/products.js"></script>
+</body>
+
+</html>

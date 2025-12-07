@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - Admin</title>
+
+    <link rel="stylesheet" href="/css/admin-dashboard.css?v=20251206007">
+
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/admin/dashboard.html" class="sidebar-brand text-gradient">⚡ Admin</a>
+            
+            <!-- Language Selector -->
+            <div style="padding: var(--space-4); border-bottom: 1px solid var(--glass-border);">
+                <select id="language-selector" style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius-lg); cursor: pointer; font-size: 14px;">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                </select>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard.html" data-i18n="admin_dashboard">📊 Dashboard</a></li>
+                <li><a href="/admin/products.html" class="active" data-i18n="admin_products">📦 Products</a></li>
+                <li><a href="/admin/blog.html" data-i18n="admin_blog">📝 Blog Posts</a></li>
+                <li><a href="/admin/subscribers.html" data-i18n="admin_subscribers">👥 Subscribers</a></li>
+                <li><a href="/swagger" target="_blank">🔧 API Docs</a></li>
+                <li
+                    style="border-top: 1px solid var(--glass-border); margin-top: var(--space-4); padding-top: var(--space-4);">
+                    <a href="/index.html">🌐 View Website</a>
+                </li>
+                <li><a href="#" id="logout-btn" data-i18n="admin_logout">🚺 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8);">
+                <div>
+                    <h1 class="animate-fadeIn" data-i18n="admin_products_title">Manage Products</h1>
+                    <p style="color: var(--text-muted);" data-i18n="admin_products_subtitle">Manage all your affiliate products</p>
+                </div>
+                <button class="btn btn-primary" id="add-product-btn">➕ <span data-i18n="admin_add_new_product">Add New Product</span></button>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass"
+                style="padding: var(--space-4); border-radius: var(--radius-xl); margin-bottom: var(--space-6); display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                <input type="text" id="search-input" class="form-input" data-i18n-placeholder="admin_search_products" placeholder="🔍 Search products..."
+                    style="flex: 1; min-width: 200px;">
+                <select id="status-filter" class="form-select">
+                    <option value="" data-i18n="admin_all_status">All Status</option>
+                    <option value="Active" data-i18n="admin_active">Active</option>
+                    <option value="Draft" data-i18n="admin_draft">Draft</option>
+                </select>
+                <select id="niche-filter" class="form-select">
+                    <option value="" data-i18n="products_filter_all">All Niches</option>
+                    <option value="AiTools" data-i18n="niche_ai_tools">AI Tools</option>
+                    <option value="EmailMarketing" data-i18n="niche_email_marketing">Email Marketing</option>
+                    <option value="SEO" data-i18n="niche_seo">SEO</option>
+                    <option value="SocialMedia" data-i18n="niche_social_media">Social Media</option>
+                    <option value="VideoMarketing" data-i18n="niche_video_marketing">Video Marketing</option>
+                </select>
+            </div>
+
+            <!-- Products Table -->
+            <div class="products-table">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th data-i18n="admin_product_name">Product</th>
+                            <th data-i18n="admin_product_price">Price</th>
+                            <th data-i18n="admin_product_status">Status</th>
+                            <th>Featured</th>
+                            <th data-i18n="admin_product_actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" style="margin-top: var(--space-6); text-align: center;">
+                <!-- Pagination will be inserted here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal (Placeholder) -->
+    <div id="product-modal" style="display: none;">
+        <!-- Modal content will be created dynamically -->
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/pages/admin-products.js"></script>
+</body>
+
+</html>
